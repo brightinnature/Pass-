@@ -1,0 +1,1061 @@
+Yes. This time I'll prepare all 6 AWS Cloud Computing practicals for 20 marks each, in proper university practical-exam format.
+
+I'll follow your original 7-page practical record and preserve its steps. I'll include:
+
+* Aim
+
+* Requirements
+
+* Detailed step-by-step procedure
+
+* Important AWS configurations
+
+* Commands and SQL queries
+
+* Expected output/result
+
+* Conclusion
+
+Important: I won't silently skip steps from your practical record. I'll also identify additional explanatory details separately where useful.
+
+### AWS Cloud Computing – 20 Marks Practical Record
+
+### Practical No. 1 – Create an AWS Account and Set Up the Necessary Environment
+
+20 Marks – Full Answer
+
+Aim:
+
+To create a new AWS account and set up the basic environment required to start working with AWS cloud services.
+
+Requirements:
+
+* A computer with an internet connection.
+
+* A valid email address.
+
+* A valid mobile number for OTP verification.
+
+* A debit/credit card for identity verification.
+
+Procedure:
+
+Step 1: Open AWS Website
+
+* Open a web browser such as Chrome.
+
+* Visit the official AWS website: `https://aws.amazon.com`.
+
+Step 2: Create an AWS Account
+
+* Click on the Create an AWS Account button.
+
+* The AWS registration page will open.
+
+Step 3: Enter Account Details
+
+* Enter a valid email address.
+
+* Create a strong password.
+
+* Enter an AWS account name.
+
+* Click on Continue.
+
+Step 4: Select Account Type
+
+* Select Personal or Business according to your requirement.
+
+* Click on Continue.
+
+Step 5: Enter Contact Information
+
+Enter the following details:
+
+* Full name.
+
+* Phone number.
+
+* Country.
+
+* Complete address.
+
+Click on Continue.
+
+Step 6: Identity Verification
+
+* Enter debit/credit card details.
+
+* AWS may deduct a small refundable amount for verification purposes.
+
+* Complete the verification process.
+
+Step 7: Mobile Number Verification
+
+* Enter your mobile number.
+
+* Receive an OTP (One-Time Password).
+
+* Enter the OTP to verify your mobile number.
+
+Step 8: Select Support Plan
+
+* AWS provides different support plans.
+
+* Select Basic Support – Free.
+
+* This plan is sufficient for learning and practice.
+
+Step 9: Complete Account Creation
+
+\- After successful registration, click on Go to the AWS Management Console.
+
+Step 10: Sign In to AWS Console
+
+* Enter the root user email ID.
+
+* Enter the password created during registration.
+
+* Click Sign In.
+
+Step 11: Create an IAM User
+
+* Search for IAM in the AWS Console.
+
+* Open Identity and Access Management.
+
+* Select Users.
+
+* Click Create User.
+
+* Enter a username.
+
+* Assign suitable permissions.
+
+* Complete the user creation process.
+
+Step 12: Enable Multi-Factor Authentication (MFA)
+
+* Open the IAM or account security settings.
+
+* Select the root user security credentials.
+
+* Choose Assign MFA Device.
+
+* Configure an authenticator device.
+
+* Complete the MFA verification process.
+
+Step 13: Set Billing Alarm/Budget
+
+* Open the Billing Dashboard.
+
+* Navigate to Budgets.
+
+* Create a budget.
+
+* Set a budget amount.
+
+* Configure notifications to receive alerts when spending approaches the budget limit.
+
+Expected Result:
+
+The AWS account is created successfully. IAM user, MFA and billing notifications are configured.
+
+Conclusion:
+
+Thus, an AWS account was successfully created and the basic environment was set up, so that AWS cloud services like EC2, S3 and RDS can be used further.
+
+### Practical No. 2 – Launch an AWS EC2 Instance to Host a Web Server
+
+20 Marks – Full Answer
+
+Aim:
+
+To launch an AWS EC2 instance and configure it so that it can be used to host an application's web server.
+
+Requirements:
+
+* A working AWS account.
+
+* Internet connection.
+
+* SSH client/terminal or browser-based EC2 Instance Connect.
+
+Procedure:
+
+Step 1: Login to AWS Console
+
+* Open the AWS website.
+
+* Enter your account credentials.
+
+* Login to the AWS Management Console.
+
+Step 2: Open EC2 Service
+
+* Type EC2 in the AWS search bar.
+
+* Select Amazon EC2.
+
+* The EC2 Dashboard will appear.
+
+Step 3: Launch an Instance
+
+* Click on Launch Instance.
+
+* The instance configuration page will open.
+
+Step 4: Enter Instance Name
+
+\- Enter the instance name, for example `My-Web-Server`.
+
+Step 5: Select AMI
+
+* Open Application and OS Images.
+
+* Select an Amazon Machine Image (AMI).
+
+* Choose Amazon Linux 2023 or Ubuntu.
+
+Step 6: Select Instance Type
+
+* Select the instance type.
+
+* Choose `t2.micro` as mentioned in your practical record.
+
+Step 7: Create Key Pair
+
+* Under Key Pair (login), click Create New Key Pair.
+
+* Enter a key pair name.
+
+* Select `.pem` format.
+
+* Click Create Key Pair.
+
+* Download and safely store the file.
+
+Step 8: Configure Network Settings
+
+* Open Network Settings.
+
+* Click Edit.
+
+* Configure the Security Group.
+
+Allow the following ports:
+
+| Type  | Port | Purpose           |
+| ----- | ---- | ----------------- |
+| SSH   | 22   | Remote connection |
+| HTTP  | 80   | Web access        |
+| HTTPS | 443  | Secure web access |
+
+* Allow SSH from My IP.
+
+* Allow HTTP and HTTPS from Anywhere if public access is required.
+
+Step 9: Configure Storage
+
+* Open Configure Storage.
+
+* Keep the default 8 GB General Purpose SSD (gp3).
+
+* Increase storage if required.
+
+Step 10: Review Configuration
+
+* Check AMI.
+
+* Check instance type.
+
+* Check key pair.
+
+* Check security group.
+
+* Check storage.
+
+Step 11: Launch Instance
+
+* Click Launch Instance.
+
+* Wait for the instance to start.
+
+Step 12: Check Instance Status
+
+* Open Instances.
+
+* Check Instance State.
+
+* Wait until the status changes from Pending to Running.
+
+Step 13: Obtain Public IP Address
+
+* Select the running instance.
+
+* Find the Public IPv4 address.
+
+* Copy the address.
+
+Step 14: Connect Using SSH
+
+Open the terminal and execute:
+
+```bash
+ssh -i "keypair.pem" ec2-user@PUBLIC-IP
+```
+
+Alternatively, use the Connect option available in the EC2 Console.
+
+Step 15: Install Apache Web Server
+
+Execute the following command:
+
+```bash
+sudo yum install httpd -y
+```
+
+This command installs the Apache web server.
+
+Step 16: Start Apache Service
+
+Execute:
+
+```bash
+sudo systemctl start httpd
+```
+
+This command starts the Apache service.
+
+Step 17: Enable Apache Service
+
+Execute:
+
+```bash
+sudo systemctl enable httpd
+```
+
+This enables Apache to start automatically when the system boots.
+
+Step 18: Verify Web Server
+
+* Open a web browser.
+
+* Enter the EC2 Public IP address.
+
+* Check whether the Apache default page is displayed.
+
+Expected Result:
+
+The EC2 instance is successfully launched, Apache is installed and the web server is accessible through its Public IP address.
+
+Conclusion:
+
+Thus, an AWS EC2 instance was successfully launched and configured with a web server, and it was verified to be accessible through its Public IP address.
+
+Exam note: The `yum` commands in your record are intended for Amazon Linux. For Amazon Linux 2023, `dnf` is also supported.
+
+### Practical No. 3 – Basic System Operations (Shutdown/Reboot) and Package Installation Using Yum on EC2
+
+20 Marks – Full Answer
+
+Aim:
+
+To perform basic system operations such as shutting down and rebooting an EC2 instance, and to install software packages on the instance using the Yum command.
+
+Requirements:
+
+* A running EC2 instance.
+
+* SSH access to the instance.
+
+* AWS Management Console access.
+
+Procedure:
+
+Step 1: Connect to EC2 Instance
+
+* Login to the AWS Management Console.
+
+* Open EC2 Dashboard.
+
+* Select the running instance.
+
+* Connect using SSH.
+
+```bash
+ssh -i "keypair.pem" ec2-user@PUBLIC-IP
+```
+
+Step 2: Reboot the System
+
+Execute:
+
+```bash
+sudo reboot
+```
+
+* This command restarts the operating system.
+
+* It does not delete the stored data.
+
+Step 3: Shut Down the System
+
+Execute:
+
+```bash
+sudo shutdown -h now
+```
+
+\- This command powers off the instance immediately.
+
+Step 4: Perform Operations Through AWS Console
+
+* Open EC2 Dashboard.
+
+* Select the instance.
+
+* Click Instance State.
+
+* Select Reboot Instance to restart.
+
+* Select Stop Instance to stop the instance.
+
+Step 5: Reconnect to the Instance
+
+* After the instance restarts, connect again using SSH.
+
+* Verify that the system operation was successful.
+
+Step 6: Update Existing Packages
+
+Execute:
+
+```bash
+sudo yum update -y
+```
+
+This command updates the existing software packages.
+
+Step 7: Install a New Package
+
+To install Apache web server, execute:
+
+```bash
+sudo yum install httpd -y
+```
+
+Step 8: Check Installed Package
+
+Execute:
+
+```bash
+yum list installed | grep httpd
+```
+
+This command checks whether Apache is installed.
+
+Step 9: Start the Installed Service
+
+Execute:
+
+```bash
+sudo systemctl start httpd
+```
+
+This command starts the Apache web server.
+
+Step 10: Enable the Service
+
+Execute:
+
+```bash
+sudo systemctl enable httpd
+```
+
+This command enables Apache to start automatically during system boot.
+
+Step 11: Search for a Package
+
+Execute:
+
+```bash
+sudo yum search php
+```
+
+This command searches for PHP packages available for installation.
+
+Step 12: Remove an Installed Package
+
+Execute:
+
+```bash
+sudo yum remove httpd -y
+```
+
+This command removes the Apache package if it is no longer required.
+
+Important Yum Commands:
+
+| Command            | Function                |
+| ------------------ | ----------------------- |
+| yum update         | Update packages         |
+| yum install        | Install packages        |
+| yum list installed | List installed packages |
+| yum search         | Search packages         |
+| yum remove         | Remove packages         |
+
+Expected Result:
+
+The EC2 instance is successfully rebooted and stopped, and software packages are successfully searched, installed, updated and removed.
+
+Conclusion:
+
+Thus, basic system operations such as shutdown and reboot were successfully performed on the EC2 instance, and the Yum command set was used to search, install, update and remove packages.
+
+### Practical No. 4 – Create an AWS S3 Bucket for Storing Static Content and User-Uploaded Files
+
+20 Marks – Full Answer
+
+Aim:
+
+To create an Amazon S3 bucket that can be used to efficiently store static content and files/folders uploaded by users.
+
+Requirements:
+
+* A working AWS account.
+
+* Internet connection.
+
+Procedure:
+
+Step 1: Login to AWS Console
+
+* Open the AWS website.
+
+* Enter your account credentials.
+
+* Login to the AWS Management Console.
+
+Step 2: Open Amazon S3 Service
+
+* Type S3 in the AWS search bar.
+
+* Select Amazon S3.
+
+* The S3 Dashboard will appear.
+
+Step 3: Create a Bucket
+
+* Click on Create Bucket.
+
+* The bucket configuration page will open.
+
+Step 4: Enter Bucket Name
+
+* Enter a globally unique bucket name.
+
+* Example: `my-app-storage-2026`.
+
+* Remember that bucket names must be unique across all of AWS.
+
+Step 5: Select AWS Region
+
+* Select the AWS Region closest to the target users.
+
+* This helps reduce network latency.
+
+Step 6: Configure Object Ownership
+
+* Open the Object Ownership section.
+
+* Keep ACLs disabled (recommended default setting).
+
+Step 7: Configure Block Public Access
+
+* Open Block Public Access settings.
+
+* Keep all options checked if files should remain private.
+
+* Uncheck the required options only if the bucket needs to serve public content, such as a static website.
+
+* Confirm the changes if public access is required.
+
+Step 8: Enable Bucket Versioning
+
+* Open the Bucket Versioning section.
+
+* Enable versioning if older versions of uploaded files need to be preserved.
+
+* This step is optional.
+
+Step 9: Configure Default Encryption
+
+* Open Default Encryption.
+
+* Select Amazon S3-managed keys (SSE-S3).
+
+* This helps protect stored data.
+
+Step 10: Create Bucket
+
+* Review all configurations.
+
+* Click on Create Bucket.
+
+* The S3 bucket will be created successfully.
+
+Step 11: Create Folders
+
+* Open the newly created bucket.
+
+* Click on Create Folder.
+
+* Create folders to organise files, such as:
+
+    * `images`
+
+    * `uploads`
+
+    * `documents`
+
+Step 12: Upload Files
+
+* Click on Upload.
+
+* Select Add Files or Add Folder.
+
+* Choose the required files from your local computer.
+
+* Click on Upload.
+
+Step 13: Verify Uploaded Files
+
+* Open the bucket.
+
+* Check the uploaded files and folders.
+
+* Verify that all files appear correctly.
+
+Expected Result:
+
+An S3 bucket is successfully created and configured. Files and folders are uploaded and stored in an organised manner.
+
+Conclusion:
+
+Thus, an S3 bucket was successfully created and configured, and it was used to store static content and user-uploaded files and folders in an organised manner.
+
+### Practical No. 5 – Host a Static Website Using AWS S3 and EC2
+
+20 Marks – Full Answer
+
+Aim:
+
+To host a static website using Amazon S3 as well as an Amazon EC2 instance, and compare the two approaches.
+
+Requirements:
+
+* A working AWS account.
+
+* Sample website files such as `index.html`, `error.html`, CSS and JavaScript.
+
+* An EC2 instance for the EC2 hosting method.
+
+Procedure:
+
+This practical is divided into two parts:
+
+* Part A – Hosting a Static Website Using Amazon S3.
+
+* Part B – Hosting a Static Website Using Amazon EC2.
+
+### Part A – Hosting a Static Website Using Amazon S3
+
+Step 1: Login to AWS Console
+
+* Open the AWS Management Console.
+
+* Login using your account credentials.
+
+Step 2: Open Amazon S3
+
+* Search for S3 in the search bar.
+
+* Open Amazon S3 service.
+
+Step 3: Create a Bucket
+
+* Click on Create Bucket.
+
+* Enter a suitable globally unique bucket name.
+
+* Select the required AWS Region.
+
+* Click Create Bucket.
+
+Step 4: Configure Public Access
+
+* Open the newly created bucket.
+
+* Select the Permissions tab.
+
+* Find Block Public Access.
+
+* Click Edit.
+
+* Uncheck all options to allow public access for website hosting.
+
+* Confirm the changes.
+
+Security note: Only make a bucket public when public website access is intended. Do not use this configuration for private user uploads.
+
+Step 5: Upload Website Files
+
+* Open the bucket.
+
+* Click Upload.
+
+* Click Add Files.
+
+* Select website files such as:
+
+    * `index.html`
+
+    * `error.html`
+
+    * CSS files
+
+    * JavaScript files
+
+    * Images
+
+* Click Upload.
+
+Step 6: Open Bucket Properties
+
+* Select the Properties tab.
+
+* Scroll down to Static Website Hosting.
+
+* Click Edit.
+
+Step 7: Enable Static Website Hosting
+
+* Select Enable.
+
+* Set Index Document as `index.html`.
+
+* Set Error Document as `error.html`.
+
+* Save the changes.
+
+Step 8: Configure Bucket Policy
+
+* Open the Permissions tab.
+
+* Find Bucket Policy.
+
+* Click Edit.
+
+* Add a policy that grants public `s3:GetObject` permission on the website objects.
+
+* Save the policy.
+
+Step 9: Obtain Website Endpoint
+
+* Open the Properties tab.
+
+* Scroll down to Static Website Hosting.
+
+* Copy the provided Bucket Website Endpoint URL.
+
+Step 10: Verify Website
+
+* Open a web browser.
+
+* Paste the website endpoint URL.
+
+* Press Enter.
+
+* Check whether the static website is displayed correctly.
+
+S3 hosting flow
+
+Create S3 Bucket
+
+Upload Website Files
+
+Enable Static Website Hosting
+
+Configure Bucket Policy
+
+Open Website Endpoint
+
+### Part B – Hosting a Static Website Using Amazon EC2
+
+Step 11: Launch an EC2 Instance
+
+* Open the EC2 Dashboard.
+
+* Click Launch Instance.
+
+* Enter an instance name.
+
+* Select Amazon Linux AMI.
+
+* Select an instance type.
+
+* Create or select a key pair.
+
+Step 12: Configure Security Group
+
+* Open Network Settings.
+
+* Allow HTTP traffic on Port 80.
+
+* Configure SSH access on Port 22.
+
+* Launch the instance.
+
+Step 13: Check Instance Status
+
+* Open the Instances page.
+
+* Wait until the instance state becomes Running.
+
+* Copy its Public IPv4 address.
+
+Step 14: Connect Using SSH
+
+Execute:
+
+```bash
+ssh -i "keypair.pem" ec2-user@PUBLIC-IP
+```
+
+Step 15: Install Apache Web Server
+
+Execute:
+
+```bash
+sudo yum install httpd -y
+```
+
+Step 16: Start Apache Web Server
+
+Execute:
+
+```bash
+sudo systemctl start httpd
+```
+
+Step 17: Enable Apache Service
+
+Execute:
+
+```bash
+sudo systemctl enable httpd
+```
+
+Step 18: Upload Website Files
+
+* Connect to the EC2 instance.
+
+* Copy or upload website files into the Apache document root directory.
+
+```bash
+/var/www/html/
+```
+
+\- Place the `index.html`, CSS, JavaScript and image files in this directory.
+
+Step 19: Verify Website
+
+* Open a web browser.
+
+* Enter the EC2 instance's Public IP address.
+
+* Press Enter.
+
+* Verify that the website loads correctly.
+
+EC2 hosting flow
+
+Launch EC2 Instance
+
+Connect Using SSH
+
+Install and Start Apache
+
+Upload Files to /var/www/html/
+
+Open Website Using Public IP
+
+### Difference Between S3 and EC2 Hosting
+
+| Amazon S3                           | Amazon EC2                                        |
+| ----------------------------------- | ------------------------------------------------- |
+| Object storage service              | Virtual server service                            |
+| Hosts static websites               | Hosts websites using a web server                 |
+| No server administration required   | Server administration required                    |
+| Uses website endpoint               | Uses Public IP address                            |
+| Suitable for simple static websites | Suitable when a full server environment is needed |
+
+Expected Result:
+
+A static website is successfully hosted using Amazon S3 and Amazon EC2. Both websites are verified using their respective URLs.
+
+Conclusion:
+
+Thus, a static website was successfully hosted using both Amazon S3 and Amazon EC2. S3 is suitable for simple static websites, whereas EC2 is suitable when a full server environment is needed.
+
+### Practical No. 6 – Create and Configure an RDS Instance, Connect It to EC2 and Perform Basic Database Operations
+
+20 Marks – Full Answer
+
+Aim:
+
+To create and configure an Amazon RDS database instance, connect it to an EC2 instance, and perform basic database operations on it.
+
+Requirements:
+
+* A working AWS account.
+
+* A running EC2 instance in the same VPC.
+
+* Basic knowledge of SQL commands.
+
+Procedure:
+
+### Part A – Create an Amazon RDS Database
+
+Step 1: Login to AWS Console
+
+* Open the AWS Management Console.
+
+* Enter your account credentials.
+
+* Login successfully.
+
+Step 2: Open RDS Service
+
+* Type RDS in the AWS search bar.
+
+* Select Amazon RDS.
+
+* The RDS Dashboard will appear.
+
+Step 3: Create Database
+
+* Click on Create Database.
+
+* The database configuration page will open.
+
+Step 4: Select Database Creation Method
+
+* Choose Standard Create.
+
+* This provides options to configure the database manually.
+
+Step 5: Select Database Engine
+
+\- Select MySQL as the database engine.
+
+Step 6: Select Database Template
+
+\- Under Templates, select Free Tier for practice purposes.
+
+Step 7: Enter Database Details
+
+Enter the following information:
+
+* DB Instance Identifier: `mydb-instance`
+
+* Master Username: `admin`
+
+* Master Password: Create a strong password.
+
+Step 8: Select DB Instance Class
+
+* Select the DB instance class.
+
+* Example: `db.t3.micro`.
+
+* Configure the allocated storage size.
+
+Step 9: Configure Connectivity
+
+* Open the Connectivity section.
+
+* Select the same VPC used by the EC2 instance.
+
+* Set Public Access to No (recommended when connecting from EC2 in the same VPC).
+
+Step 10: Configure Security Group
+
+* Create or select a security group for RDS.
+
+* Configure inbound rules.
+
+* Select MySQL/Aurora.
+
+* Allow Port 3306.
+
+* Set the source as the EC2 instance's Security Group.
+
+This allows the EC2 instance to communicate with the RDS database.
+
+Step 11: Create Database
+
+* Review all configurations.
+
+* Click Create Database.
+
+* Wait until the database status changes to Available.
+
+### Part B – Connect RDS Database to EC2
+
+Step 12: Obtain Database Endpoint
+
+* Open the created RDS database.
+
+* Go to Connectivity & Security.
+
+* Copy the database Endpoint.
+
+* Note the Port number (3306).
+
+Step 13: Connect to EC2 Instance
+
+* Open the EC2 Dashboard.
+
+* Select the running EC2 instance.
+
+* Connect using SSH.
+
+```bash
+ssh -i "keypair.pem" ec2-user@PUBLIC-IP
+```
+
+Step 14: Install MySQL Client
+
+Execute:
+
+```bash
+sudo yum install mysql -y
+```
+
+This command installs the MySQL client on the EC2 instance.
+
+Step 15: Connect to RDS Database
+
+Execute the following command:
+
+```bash
+mysql -h ENDPOINT -u USERNAME -p
+```
+
+Replace:
+
+* ENDPOIN
